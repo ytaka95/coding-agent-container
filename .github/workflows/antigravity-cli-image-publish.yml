@@ -1,8 +1,8 @@
 name: Build and Push Antigravity-Cli Image
 
 on:
-  schedule:
-    - cron: '0 0 * * 3'   # 毎週水曜 00:00 (UTC) に実行
+  # schedule:
+  #   - cron: '49 19 * * 0'   # 毎週月曜 04:49 (JST) に実行
   workflow_dispatch:
 
 env:

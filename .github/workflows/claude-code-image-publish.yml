@@ -2,7 +2,7 @@ name: Build and Push Claude-Code Image
 
 on:
   schedule:
-    - cron: '0 0 * * 1'   # 毎週月曜 00:00 (UTC) に実行
+    - cron: '49 19 * * 0'   # 毎週月曜 04:49 (JST) に実行
   workflow_dispatch:
 
 env:
