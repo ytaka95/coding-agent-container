@@ -1,4 +1,4 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 
 ARG NON_ROOT_USER=ccuser
 ARG WORKING_DIR=/workspace
@@ -69,7 +69,7 @@ RUN uv tool install pybind11
 # Go                                           #
 ################################################
 ## go
-ARG GO_VERSION=1.26.2
+ARG GO_VERSION=1.27.4
 ARG TARGETARCH
 RUN wget --tries=10 --timeout=3 https://go.dev/dl/go${GO_VERSION}.linux-${TARGETARCH}.tar.gz && \
     tar -C /usr/local -xzf go${GO_VERSION}.linux-${TARGETARCH}.tar.gz && \
@@ -94,7 +94,7 @@ RUN apt-get install -y --no-install-recommends gpg && \
 ################################################
 # Node / pnpm                                  #
 ################################################
-ARG NODE_VERSION=v24.16.0
+ARG NODE_VERSION=v26.13.1
 RUN case ${TARGETARCH} in \
         "amd64") NODE_ARCH="x64" ;; \
         "arm64") NODE_ARCH="arm64" ;; \
@@ -172,7 +172,7 @@ ENV PATH="/usr/local/share/npm-global/bin:${PATH}"
 RUN corepack prepare pnpm@latest --activate
 
 ## install Python
-RUN uv python install 3.13 && echo "alias python=\"$(uv python find 3.13)\"" >> ~/.bashrc
+RUN uv python install 3.15 && echo "alias python=\"$(uv python find 3.15)\"" >> ~/.bashrc
 
 # Configure AWS CLI
 RUN mkdir ~/.aws && \
@@ -181,7 +181,7 @@ RUN mkdir ~/.aws && \
     printf "[default]\nregion = ap-northeast-1\n" >> ~/.aws/config
 
 # Install aqua
-RUN curl -sSfL https://raw.githubusercontent.com/aquaproj/aqua-installer/v4.0.2/aqua-installer | bash
+RUN curl -sSfL https://raw.githubusercontent.com/aquaproj/aqua-installer/v4.1.2/aqua-installer | bash
 ENV PATH="/home/${NON_ROOT_USER}/.local/share/aquaproj-aqua/bin:${PATH}"
 
 # Install mise
