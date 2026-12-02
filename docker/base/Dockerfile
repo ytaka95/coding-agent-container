@@ -102,6 +102,7 @@ RUN case ${TARGETARCH} in \
     wget --tries=10 --timeout=3 https://nodejs.org/dist/${NODE_VERSION}/node-${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz && \
     tar -xJf node-${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz -C /usr/local --strip-components=1 --no-same-owner && \
     rm node-${NODE_VERSION}-linux-${NODE_ARCH}.tar.xz && \
+    npm install -g corepack && \
     corepack enable pnpm
 
 ################################################
